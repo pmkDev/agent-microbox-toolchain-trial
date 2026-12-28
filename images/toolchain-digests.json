@@ -1,14 +1,17 @@
 {
-  "commit": "0c74e079e2c368871b8666c366edda7df0fbe667",
+  "commit": "0ef92cd4af834d4f43254eb91311d5c7e83df8a8",
   "toolchains": {
+    "java": {
+      "21.0.13.1": "ghcr.io/pmkdev/agent-microbox-toolchain-trial/microbox-toolchain-java@sha256:94d16475059b13b5dc9bcad558556868137e591400c6252d2aa9d1d1a1e2dee1"
+    },
     "node": {
-      "22.24.0": "ghcr.io/pmkdev/microbox-toolchain-node@sha256:3a026aaf976216db68a760cdce79b60eb280088ee85066343d35ec948d47b4b4"
+      "22.24.0": "ghcr.io/pmkdev/agent-microbox-toolchain-trial/microbox-toolchain-node@sha256:851d0eaf6f527654b49cdf12f700146fc8a8cd210474e49f84e393688d8992e5"
     },
     "python": {
-      "3.13.18": "ghcr.io/pmkdev/microbox-toolchain-python@sha256:86aa5932a2a0271a5cffea4a8c7e8da8496b0702b3a4de008dc5fe870f25d43f"
+      "3.13.18": "ghcr.io/pmkdev/agent-microbox-toolchain-trial/microbox-toolchain-python@sha256:5098d478539254ec93e6b03309601e2635ef925d39d5e931e572b03c2f63925c"
     },
     "rust": {
-      "1.97.0": "ghcr.io/pmkdev/microbox-toolchain-rust@sha256:61b0eba8e35d50a0d5e80a44c61e90a2c586b04649e0fe9331e9a931a999a72b"
+      "1.97.0": "ghcr.io/pmkdev/agent-microbox-toolchain-trial/microbox-toolchain-rust@sha256:f4570c35c92c2317296d897f0ee58fd0e7db5cdeda35148898aacf283cfcf40d"
     }
   }
 }
