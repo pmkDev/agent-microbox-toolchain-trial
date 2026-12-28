@@ -12,7 +12,13 @@ pub struct Published {
 }
 
 /// The pinned toolchains, in the order a run checks and copies them.
-pub const PUBLISHED: [Published; 3] = [
+pub const PUBLISHED: [Published; 4] = [
+    Published {
+        name: "java",
+        version: "21.0.13.1",
+        directory: "java-21",
+        program: "javac",
+    },
     Published {
         name: "node",
         version: "22.24.0",
