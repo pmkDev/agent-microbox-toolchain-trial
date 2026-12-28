@@ -1,4 +1,6 @@
-# agent-microbox
+# agent-microbox: toolchain trial
+
+> **Not for use.** This repository exists to follow [the guide for own toolchains](docs/own-toolchains.md) of [agent-microbox](https://github.com/pmkDev/agent-microbox) from start to end.
 
 Run vendor-neutral coding agents (Claude Code first, others later) inside microVMs, with the **box as the only security boundary**.
 
