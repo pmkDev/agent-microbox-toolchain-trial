@@ -521,11 +521,11 @@ fn the_published_image_is_refused_for_any_other_signature_identity() {
 
     for other in [
         SignatureIdentity::new(
-            "https://github.com/pmkDev/agent-microbox/.github/workflows/images.yml@refs/heads/not-main",
+            "https://github.com/pmkDev/agent-microbox-toolchain-trial/.github/workflows/images.yml@refs/heads/not-main",
             SIGNATURE_IDENTITY.issuer(),
         ),
         SignatureIdentity::new(
-            "https://github.com/pmkDev/agent-microbox/.github/workflows/l2.yml@refs/heads/main",
+            "https://github.com/pmkDev/agent-microbox-toolchain-trial/.github/workflows/l2.yml@refs/heads/main",
             SIGNATURE_IDENTITY.issuer(),
         ),
         SignatureIdentity::new(SIGNATURE_IDENTITY.identity(), "https://accounts.google.com"),
@@ -614,7 +614,9 @@ fn local_bundles() -> (Vec<Toolchain>, ToolchainSupply) {
             serde_json::from_slice(&std::fs::read(layout.join("index.json")).unwrap()).unwrap();
         let digest = index["manifests"][0]["digest"].as_str().unwrap();
         let name = toolchain.name();
-        let bundle = format!("ghcr.io/pmkdev/microbox-toolchain-{name}@{digest}");
+        let bundle = format!(
+            "ghcr.io/pmkdev/agent-microbox-toolchain-trial/microbox-toolchain-{name}@{digest}"
+        );
         pins.entry(name)
             .or_insert_with(|| serde_json::json!({}))
             .as_object_mut()

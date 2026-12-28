@@ -17,7 +17,10 @@ const DIGEST: &str = "sha256:111111111111111111111111111111111111111111111111111
 fn spec(policy: EffectivePolicy, secrets: Vec<SecretBinding>) -> BoxSpec {
     BoxSpec {
         image: BootImage::Verified(
-            ImageRef::parse(&format!("ghcr.io/pmkdev/microbox-claude@{DIGEST}")).unwrap(),
+            ImageRef::parse(&format!(
+                "ghcr.io/pmkdev/agent-microbox-toolchain-trial/microbox-claude@{DIGEST}"
+            ))
+            .unwrap(),
         ),
         policy,
         secrets,
@@ -87,7 +90,7 @@ fn a_verified_image_is_booted_by_its_digest_and_a_dev_image_as_given() {
     let plan = BoxPlan::new(&spec(offline(), vec![]), "microbox-test").unwrap();
     assert_eq!(
         plan.image,
-        format!("ghcr.io/pmkdev/microbox-claude@{DIGEST}")
+        format!("ghcr.io/pmkdev/agent-microbox-toolchain-trial/microbox-claude@{DIGEST}")
     );
 
     let mut dev = spec(offline(), vec![]);

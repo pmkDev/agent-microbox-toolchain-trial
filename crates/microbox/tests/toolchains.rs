@@ -463,7 +463,8 @@ fn a_pinned_toolchains_file_with_a_tag_a_foreign_name_or_unknown_keys_is_rejecte
     let file = |name: &str, version: &str, reference: &str| {
         format!(r#"{{"commit":null,"toolchains":{{"{name}":{{"{version}":"{reference}"}}}}}}"#)
     };
-    let good = format!("ghcr.io/pmkdev/microbox-toolchain-python@{digest}");
+    let good =
+        format!("ghcr.io/pmkdev/agent-microbox-toolchain-trial/microbox-toolchain-python@{digest}");
     let pinned = PinnedToolchains::from_json(&file("python", "3.13.18", &good)).unwrap();
     assert_eq!(
         pinned
@@ -476,14 +477,14 @@ fn a_pinned_toolchains_file_with_a_tag_a_foreign_name_or_unknown_keys_is_rejecte
         file(
             "python",
             "3.13.18",
-            "ghcr.io/pmkdev/microbox-toolchain-python:main",
+            "ghcr.io/pmkdev/agent-microbox-toolchain-trial/microbox-toolchain-python:main",
         ),
         file("rust", "1.89.0", &good),
         file("python", "../x", &good),
         file(
             "python",
             "3.13.18",
-            &format!("ghcr.io/pmkdev/microbox-claude@{digest}"),
+            &format!("ghcr.io/pmkdev/agent-microbox-toolchain-trial/microbox-claude@{digest}"),
         ),
         r#"{"commit":null,"toolchains":{},"verify":false}"#.to_owned(),
         r#"{"commit":null}"#.to_owned(),

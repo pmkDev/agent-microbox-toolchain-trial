@@ -405,13 +405,13 @@ For arguments that do not parse, any `--json` among them counts.
 
 A box boots only an image whose digest is pinned in this build and whose cosign signature identity is this repository's release workflow on `main` (INV-02, ADR-0008):
 
-- identity: `https://github.com/pmkDev/agent-microbox/.github/workflows/images.yml@refs/heads/main` (exact match)
+- identity: `https://github.com/pmkDev/agent-microbox-toolchain-trial/.github/workflows/images.yml@refs/heads/main` (exact match)
 - issuer: `https://token.actions.githubusercontent.com` (exact match)
 
 **Pinned digests** live in `images/image-digests.json`, compiled into the binary, in the format the `publish` job of `.github/workflows/images.yml` writes to its job summary:
 
 ```json
-{"commit": "<sha>", "images": {"microbox-claude": "ghcr.io/pmkdev/microbox-claude@sha256:<64 hex>"}}
+{"commit": "<sha>", "images": {"microbox-claude": "ghcr.io/pmkdev/agent-microbox-toolchain-trial/microbox-claude@sha256:<64 hex>"}}
 ```
 
 Every value must be pinned by lowercase `sha256` digest without a tag, and its last path segment must equal the key; unknown keys are errors. The file is filled from that job summary (in a reviewed PR) after `images.yml` published the images on `main`. It currently pins `microbox-base` and `microbox-claude`; `--image` takes either name (default `microbox-claude`). A name that is not in the file ends with `image_rejected`.
@@ -430,7 +430,7 @@ A run can ask for language toolchains by name and **exact** version (INV-04, [AD
 **Pinned digests** have this format; every repository must be named `microbox-toolchain-<name>`:
 
 ```json
-{"commit": "<sha>", "toolchains": {"python": {"3.13.18": "ghcr.io/pmkdev/microbox-toolchain-python@sha256:<64 hex>"}}}
+{"commit": "<sha>", "toolchains": {"python": {"3.13.18": "ghcr.io/pmkdev/agent-microbox-toolchain-trial/microbox-toolchain-python@sha256:<64 hex>"}}}
 ```
 
 `commit` is the `main` commit whose publish run gave the digests added last; a digest pinned before that stays as it is.

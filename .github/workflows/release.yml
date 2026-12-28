@@ -1,11 +1,11 @@
 # CLI release (ticket #28, ADR-0008): on a version tag `v*` whose commit is on
 # `main`, build the `microbox` binary (linux x86_64), package it as the CLI image
-# ghcr.io/pmkdev/microbox-cli (FROM scratch, the binary only), push it, attach
+# ghcr.io/pmkdev/agent-microbox-toolchain-trial/microbox-cli (FROM scratch, the binary only), push it, attach
 # SBOM and provenance attestations, sign it keyless with cosign (GitHub OIDC), and
 # publish a GitHub release whose notes record the digest.
 #
 # Consumers verify the signature identity of this workflow on the release tag:
-#   https://github.com/pmkDev/agent-microbox/.github/workflows/release.yml@refs/tags/<tag>
+#   https://github.com/pmkDev/agent-microbox-toolchain-trial/.github/workflows/release.yml@refs/tags/<tag>
 # issued by https://token.actions.githubusercontent.com.
 #
 # Manual dispatch is a dry run on any ref: it builds and checks the binary and the
@@ -31,7 +31,7 @@ concurrency:
 
 env:
   CARGO_TERM_COLOR: always
-  IMAGE: ghcr.io/pmkdev/microbox-cli
+  IMAGE: ghcr.io/pmkdev/agent-microbox-toolchain-trial/microbox-cli
 
 jobs:
   build:

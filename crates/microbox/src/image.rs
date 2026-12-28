@@ -78,7 +78,7 @@ impl ImageRef {
         })
     }
 
-    /// The repository, e.g. `ghcr.io/pmkdev/microbox-claude`.
+    /// The repository, e.g. `ghcr.io/pmkdev/agent-microbox-toolchain-trial/microbox-claude`.
     pub fn name(&self) -> &str {
         &self.name
     }
@@ -196,7 +196,7 @@ impl SignatureIdentity {
 /// The only signature identity a booted image may carry: the `images.yml` workflow of this
 /// repository on `main`, keyless through GitHub's OIDC issuer (INV-02).
 pub const SIGNATURE_IDENTITY: SignatureIdentity = SignatureIdentity {
-    identity: "https://github.com/pmkDev/agent-microbox/.github/workflows/images.yml@refs/heads/main",
+    identity: "https://github.com/pmkDev/agent-microbox-toolchain-trial/.github/workflows/images.yml@refs/heads/main",
     issuer: "https://token.actions.githubusercontent.com",
 };
 

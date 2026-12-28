@@ -8,9 +8,12 @@ const HEX: &str = "0000000000000000000000000000000000000000000000000000000000000
 
 #[test]
 fn a_reference_pinned_by_digest_is_accepted() {
-    let r = format!("ghcr.io/pmkdev/microbox-claude@sha256:{HEX}");
+    let r = format!("ghcr.io/pmkdev/agent-microbox-toolchain-trial/microbox-claude@sha256:{HEX}");
     let image = ImageRef::parse(&r).unwrap();
-    assert_eq!(image.name(), "ghcr.io/pmkdev/microbox-claude");
+    assert_eq!(
+        image.name(),
+        "ghcr.io/pmkdev/agent-microbox-toolchain-trial/microbox-claude"
+    );
     assert_eq!(image.digest(), format!("sha256:{HEX}"));
     assert_eq!(image.to_string(), r);
     assert!(ImageRef::parse(&format!("localhost:5000/microbox-base@sha256:{HEX}")).is_ok());
@@ -20,16 +23,19 @@ fn a_reference_pinned_by_digest_is_accepted() {
 fn references_that_are_not_pinned_by_digest_are_rejected() {
     let upper = HEX.replace('0', "A");
     for bad in [
-        "ghcr.io/pmkdev/microbox-claude".to_owned(),
-        "ghcr.io/pmkdev/microbox-claude:main".to_owned(),
-        format!("ghcr.io/pmkdev/microbox-claude:main@sha256:{HEX}"),
-        format!("ghcr.io/pmkdev/microbox-claude@sha512:{HEX}"),
-        format!("ghcr.io/pmkdev/microbox-claude@sha256:{}", &HEX[1..]),
-        format!("ghcr.io/pmkdev/microbox-claude@sha256:{upper}"),
+        "ghcr.io/pmkdev/agent-microbox-toolchain-trial/microbox-claude".to_owned(),
+        "ghcr.io/pmkdev/agent-microbox-toolchain-trial/microbox-claude:main".to_owned(),
+        format!("ghcr.io/pmkdev/agent-microbox-toolchain-trial/microbox-claude:main@sha256:{HEX}"),
+        format!("ghcr.io/pmkdev/agent-microbox-toolchain-trial/microbox-claude@sha512:{HEX}"),
+        format!(
+            "ghcr.io/pmkdev/agent-microbox-toolchain-trial/microbox-claude@sha256:{}",
+            &HEX[1..]
+        ),
+        format!("ghcr.io/pmkdev/agent-microbox-toolchain-trial/microbox-claude@sha256:{upper}"),
         format!("ghcr.io/PmkDev/microbox-claude@sha256:{HEX}"),
         format!("--output-file=/tmp/x@sha256:{HEX}"),
         format!("ghcr.io//microbox-claude@sha256:{HEX}"),
-        format!("ghcr.io/pmkdev/microbox claude@sha256:{HEX}"),
+        format!("ghcr.io/pmkdev/agent-microbox-toolchain-trial/microbox claude@sha256:{HEX}"),
         format!("@sha256:{HEX}"),
     ] {
         assert!(ImageRef::parse(&bad).is_err(), "accepted {bad}");
@@ -42,15 +48,15 @@ fn the_pinned_digests_file_of_the_release_workflow_is_read_by_image_name() {
         r#"{{
             "commit": "94ffcff",
             "images": {{
-                "microbox-base": "ghcr.io/pmkdev/microbox-base@sha256:{HEX}",
-                "microbox-claude": "ghcr.io/pmkdev/microbox-claude@sha256:{HEX}"
+                "microbox-base": "ghcr.io/pmkdev/agent-microbox-toolchain-trial/microbox-base@sha256:{HEX}",
+                "microbox-claude": "ghcr.io/pmkdev/agent-microbox-toolchain-trial/microbox-claude@sha256:{HEX}"
             }}
         }}"#
     ))
     .unwrap();
     assert_eq!(
         pinned.get("microbox-claude").unwrap().to_string(),
-        format!("ghcr.io/pmkdev/microbox-claude@sha256:{HEX}")
+        format!("ghcr.io/pmkdev/agent-microbox-toolchain-trial/microbox-claude@sha256:{HEX}")
     );
     assert_eq!(
         pinned.names().collect::<Vec<_>>(),
@@ -62,7 +68,7 @@ fn the_pinned_digests_file_of_the_release_workflow_is_read_by_image_name() {
 #[test]
 fn a_pinned_digests_file_with_a_tag_a_foreign_name_or_unknown_keys_is_rejected() {
     for bad in [
-        r#"{"commit":null,"images":{"microbox-claude":"ghcr.io/pmkdev/microbox-claude:main"}}"#
+        r#"{"commit":null,"images":{"microbox-claude":"ghcr.io/pmkdev/agent-microbox-toolchain-trial/microbox-claude:main"}}"#
             .to_owned(),
         format!(
             r#"{{"commit":null,"images":{{"microbox-claude":"ghcr.io/evil/other@sha256:{HEX}"}}}}"#
