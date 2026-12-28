@@ -273,7 +273,7 @@ fn a_wrong_pin_or_a_bundle_that_is_not_public_ends_the_run_before_a_box_starts()
         let (name, version) = (toolchain.name(), toolchain.version());
         let pins = PinnedToolchains::from_json(&format!(
             r#"{{"toolchains": {{"{name}": {{"{version}":
-                "ghcr.io/pmkdev/microbox-toolchain-{name}@{digest}"}}}}}}"#
+                "ghcr.io/pmkdev/agent-microbox-toolchain-trial/microbox-toolchain-{name}@{digest}"}}}}}}"#
         ))
         .unwrap();
         let Finished {
@@ -316,7 +316,7 @@ fn a_bundle_signed_by_another_identity_is_refused_by_the_real_signature_check() 
     let others = [
         RELEASE_IDENTITY,
         SignatureIdentity::new(
-            "https://github.com/pmkDev/agent-microbox/.github/workflows/images.yml@refs/heads/not-main",
+            "https://github.com/pmkDev/agent-microbox-toolchain-trial/.github/workflows/images.yml@refs/heads/not-main",
             issuer,
         ),
         SignatureIdentity::new(SIGNATURE_IDENTITY.identity(), "https://accounts.google.com"),

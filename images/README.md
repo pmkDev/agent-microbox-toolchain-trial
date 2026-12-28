@@ -4,10 +4,10 @@ Layered, signed OCI images for boxes ([ADR-0008](../docs/adr/0008-signed-layered
 
 | Image | Content |
 |---|---|
-| `ghcr.io/pmkdev/microbox-base` | Debian trixie slim (pinned by digest), `git`, `curl`, `ca-certificates`, user `agent` (uid 1000), `/workspace`, entrypoint, process recorder |
-| `ghcr.io/pmkdev/microbox-claude` | base + Node.js 26 (pinned) + Claude Code (exact version), auto-update off, permission prompts bypassed, own sandbox off |
+| `ghcr.io/pmkdev/agent-microbox-toolchain-trial/microbox-base` | Debian trixie slim (pinned by digest), `git`, `curl`, `ca-certificates`, user `agent` (uid 1000), `/workspace`, entrypoint, process recorder |
+| `ghcr.io/pmkdev/agent-microbox-toolchain-trial/microbox-claude` | base + Node.js 26 (pinned) + Claude Code (exact version), auto-update off, permission prompts bypassed, own sandbox off |
 
-The CLI image `ghcr.io/pmkdev/microbox-cli` (`images/cli/`) is not an agent image: it carries the `microbox` binary for consumers, see [CLI image](#cli-image).
+The CLI image `ghcr.io/pmkdev/agent-microbox-toolchain-trial/microbox-cli` (`images/cli/`) is not an agent image: it carries the `microbox` binary for consumers, see [CLI image](#cli-image).
 
 ## Box start contract
 
@@ -23,9 +23,9 @@ A toolchain bundle is one language's tools in one exact version, copied into a b
 
 | Bundle | Image | Content |
 |---|---|---|
-| `toolchains/node-22` | `ghcr.io/pmkdev/microbox-toolchain-node` | Node 22.24.0 from the official `node` image, npm 11.21.3 (not the image's 10.9.9, because of its vulnerabilities) and TypeScript 6.0.3 (`tsc`, `tsserver`). agent-microbox-platform pins Node 22 and this TypeScript. A project's own TypeScript in `node_modules` wins, as always with npm scripts. No corepack, and no headers for native addons. |
-| `toolchains/python-3.13` | `ghcr.io/pmkdev/microbox-toolchain-python` | Python 3.13.18 with pip and venv, from the official `python` image that agent-microbox-platform builds on, and the Debian libraries it needs. No Tk, no C compiler. |
-| `toolchains/rust-1.97` | `ghcr.io/pmkdev/microbox-toolchain-rust` | Rust 1.97.0 (`rustc`, `cargo`, `rustfmt`, `clippy`, `rustdoc`), the version agent-microbox-platform pins, for the target `x86_64-unknown-linux-gnu`. Debian's gcc and binutils with glibc's development files come along, because cargo needs a linker and many crates compile C code. They are on `PATH` as `cc`, `gcc`, `ar` and so on. No C++, no link-time optimisation of C, no `make`, `cmake` or `pkg-config`. There is no `rustup`: a `rust-toolchain.toml` is ignored and `cargo +<version>` does not work. |
+| `toolchains/node-22` | `ghcr.io/pmkdev/agent-microbox-toolchain-trial/microbox-toolchain-node` | Node 22.24.0 from the official `node` image, npm 11.21.3 (not the image's 10.9.9, because of its vulnerabilities) and TypeScript 6.0.3 (`tsc`, `tsserver`). agent-microbox-platform pins Node 22 and this TypeScript. A project's own TypeScript in `node_modules` wins, as always with npm scripts. No corepack, and no headers for native addons. |
+| `toolchains/python-3.13` | `ghcr.io/pmkdev/agent-microbox-toolchain-trial/microbox-toolchain-python` | Python 3.13.18 with pip and venv, from the official `python` image that agent-microbox-platform builds on, and the Debian libraries it needs. No Tk, no C compiler. |
+| `toolchains/rust-1.97` | `ghcr.io/pmkdev/agent-microbox-toolchain-trial/microbox-toolchain-rust` | Rust 1.97.0 (`rustc`, `cargo`, `rustfmt`, `clippy`, `rustdoc`), the version agent-microbox-platform pins, for the target `x86_64-unknown-linux-gnu`. Debian's gcc and binutils with glibc's development files come along, because cargo needs a linker and many crates compile C code. They are on `PATH` as `cc`, `gcc`, `ar` and so on. No C++, no link-time optimisation of C, no `make`, `cmake` or `pkg-config`. There is no `rustup`: a `rust-toolchain.toml` is ignored and `cargo +<version>` does not work. |
 
 What every bundle keeps to:
 
@@ -71,14 +71,14 @@ The `runtime-ca` job in `.github/workflows/images.yml` checks INV-15 against rea
 
 Signature identity the CLI verifies (INV-02):
 
-- identity: `https://github.com/pmkDev/agent-microbox/.github/workflows/images.yml@refs/heads/main`
+- identity: `https://github.com/pmkDev/agent-microbox-toolchain-trial/.github/workflows/images.yml@refs/heads/main`
 - issuer: `https://token.actions.githubusercontent.com`
 
 The CLI boots only digests listed in [`image-digests.json`](image-digests.json) (compiled into the binary). After a publish on `main`, copy the JSON from the job summary into that file in a PR. Any other image needs `--dev-image` (refused in CI). Details: [docs/configuration.md](../docs/configuration.md#images).
 
 ## CLI image
 
-`ghcr.io/pmkdev/microbox-cli` carries the `microbox` binary for consumers that embed the CLI in their own image (e.g. a Kubernetes Job image). It is `FROM scratch` with one file, `/usr/local/bin/microbox` (linux x86_64, dynamically linked against glibc and `libgcc_s`; built on `ubuntu-24.04`, so it needs glibc >= 2.39, e.g. Debian trixie or Ubuntu 24.04; the release notes state the exact minimum): no shell, no libc, no runtime, so it does not run on its own. It contains only the CLI: the image or host that runs it must provide KVM, the microsandbox runtime `msb` **0.8.4** (the CLI aborts on any other version, INV-03), `cosign` (agent image verification, INV-02) and `git`. The agent image digests in `image-digests.json` at the tagged commit are compiled into the binary.
+`ghcr.io/pmkdev/agent-microbox-toolchain-trial/microbox-cli` carries the `microbox` binary for consumers that embed the CLI in their own image (e.g. a Kubernetes Job image). It is `FROM scratch` with one file, `/usr/local/bin/microbox` (linux x86_64, dynamically linked against glibc and `libgcc_s`; built on `ubuntu-24.04`, so it needs glibc >= 2.39, e.g. Debian trixie or Ubuntu 24.04; the release notes state the exact minimum): no shell, no libc, no runtime, so it does not run on its own. It contains only the CLI: the image or host that runs it must provide KVM, the microsandbox runtime `msb` **0.8.4** (the CLI aborts on any other version, INV-03), `cosign` (agent image verification, INV-02) and `git`. The agent image digests in `image-digests.json` at the tagged commit are compiled into the binary.
 
 `.github/workflows/release.yml`:
 
@@ -87,21 +87,21 @@ The CLI boots only digests listed in [`image-digests.json`](image-digests.json) 
 
 Signature identity of the CLI image (one per release tag):
 
-- identity: `https://github.com/pmkDev/agent-microbox/.github/workflows/release.yml@refs/tags/vX.Y.Z`
+- identity: `https://github.com/pmkDev/agent-microbox-toolchain-trial/.github/workflows/release.yml@refs/tags/vX.Y.Z`
 - issuer: `https://token.actions.githubusercontent.com`
 
 Verify and embed it pinned by digest (from the release notes):
 
 ```sh
-cosign verify ghcr.io/pmkdev/microbox-cli@sha256:<digest> \
-  --certificate-identity https://github.com/pmkDev/agent-microbox/.github/workflows/release.yml@refs/tags/vX.Y.Z \
+cosign verify ghcr.io/pmkdev/agent-microbox-toolchain-trial/microbox-cli@sha256:<digest> \
+  --certificate-identity https://github.com/pmkDev/agent-microbox-toolchain-trial/.github/workflows/release.yml@refs/tags/vX.Y.Z \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
-gh attestation verify oci://ghcr.io/pmkdev/microbox-cli@sha256:<digest> --repo pmkDev/agent-microbox \
-  --signer-workflow pmkDev/agent-microbox/.github/workflows/release.yml --source-ref refs/tags/vX.Y.Z
+gh attestation verify oci://ghcr.io/pmkdev/agent-microbox-toolchain-trial/microbox-cli@sha256:<digest> --repo pmkDev/agent-microbox-toolchain-trial \
+  --signer-workflow pmkDev/agent-microbox-toolchain-trial/.github/workflows/release.yml --source-ref refs/tags/vX.Y.Z
 ```
 
 ```dockerfile
-COPY --from=ghcr.io/pmkdev/microbox-cli:vX.Y.Z@sha256:<digest> /usr/local/bin/microbox /usr/local/bin/microbox
+COPY --from=ghcr.io/pmkdev/agent-microbox-toolchain-trial/microbox-cli:vX.Y.Z@sha256:<digest> /usr/local/bin/microbox /usr/local/bin/microbox
 ```
 
 The L1 test `crates/microbox-cli/tests/release_artefact.rs` checks that every Dockerfile here builds only from digests, that the CLI image is `FROM scratch` plus the binary, that every workflow action is pinned by commit, that each write permission of the release workflow belongs to one job, and that this identity is documented.
@@ -110,7 +110,7 @@ The L1 test `crates/microbox-cli/tests/release_artefact.rs` checks that every Do
 
 Renovate ([`renovate.json`](../renovate.json)) proposes updates as pull requests, once a release is 3 days old; a fix for a known vulnerability does not wait. Minor and patch updates merge by themselves once CI is green. The exceptions wait for a review: crates, Rust images, the microsandbox runtime, major versions, new digests behind the same version and fixes for known vulnerabilities. CI rebuilds and checks the images. A pull request by hand works the same way.
 
-Few pull requests are open at a time: a new one that waits for a review opens only while fewer than two are open, a new one that merges by itself while fewer than three are. Fixes for known vulnerabilities have no limit. The [dependency dashboard](https://github.com/pmkDev/agent-microbox/issues/69) lists the rest; a tick there opens one at once.
+Few pull requests are open at a time: a new one that waits for a review opens only while fewer than two are open, a new one that merges by itself while fewer than three are. Fixes for known vulnerabilities have no limit. The [dependency dashboard](https://github.com/pmkDev/agent-microbox-toolchain-trial/issues/69) lists the rest; a tick there opens one at once.
 
 | Pin | What arrives | What a person does |
 |---|---|---|

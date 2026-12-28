@@ -511,7 +511,7 @@ impl Bundle {
 
     pub fn reference(&self) -> String {
         format!(
-            "ghcr.io/pmkdev/microbox-toolchain-python@{}",
+            "ghcr.io/pmkdev/agent-microbox-toolchain-trial/microbox-toolchain-python@{}",
             sha256(&self.manifest)
         )
     }
@@ -597,7 +597,7 @@ pub const DUMMY_DIGEST: &str =
 
 /// The pinned reference of `microbox-claude` in [`pinned_images`].
 pub fn pinned_claude() -> String {
-    format!("ghcr.io/pmkdev/microbox-claude@{DUMMY_DIGEST}")
+    format!("ghcr.io/pmkdev/agent-microbox-toolchain-trial/microbox-claude@{DUMMY_DIGEST}")
 }
 
 /// A pinned-digests file in the format `images.yml` records, with one dummy image.

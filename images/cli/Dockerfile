@@ -4,7 +4,7 @@
 # shell, no libc, no CA bundle, no runtime). Consumers copy the binary into their
 # own image, pinned by digest:
 #
-#   COPY --from=ghcr.io/pmkdev/microbox-cli:vX.Y.Z@sha256:<digest> \
+#   COPY --from=ghcr.io/pmkdev/agent-microbox-toolchain-trial/microbox-cli:vX.Y.Z@sha256:<digest> \
 #        /usr/local/bin/microbox /usr/local/bin/microbox
 #
 # The binary is built by `.github/workflows/release.yml` in a job without write

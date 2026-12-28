@@ -72,7 +72,7 @@ fn a_signature_by_the_release_workflow_passes_and_cosign_gets_fixed_arguments() 
         [
             "verify",
             "--certificate-identity",
-            "https://github.com/pmkDev/agent-microbox/.github/workflows/images.yml@refs/heads/main",
+            "https://github.com/pmkDev/agent-microbox-toolchain-trial/.github/workflows/images.yml@refs/heads/main",
             "--certificate-oidc-issuer",
             "https://token.actions.githubusercontent.com",
             "--",
@@ -129,7 +129,7 @@ fn a_success_for_another_digest_is_refused() {
 fn a_success_naming_another_subject_or_issuer_is_refused() {
     for (from, to) in [
         (
-            "\"Subject\":\"https://github.com/pmkDev/agent-microbox/",
+            "\"Subject\":\"https://github.com/pmkDev/agent-microbox-toolchain-trial/",
             "\"Subject\":\"https://github.com/someone-else/",
         ),
         (

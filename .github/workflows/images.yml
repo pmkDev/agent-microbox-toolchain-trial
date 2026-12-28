@@ -1,6 +1,6 @@
 # Agent images (ticket #12, ADR-0008): build microbox-base and microbox-claude,
 # check them (INV-24 login state, INV-15 CA trust), and on `main` publish them to
-# ghcr.io/pmkdev/, sign them keyless with cosign (GitHub OIDC) and attach SBOM
+# ghcr.io/pmkdev/agent-microbox-toolchain-trial/, sign them keyless with cosign (GitHub OIDC) and attach SBOM
 # and provenance attestations. The same for each toolchain bundle under
 # images/toolchains/ (ticket #40, ADR-0013), which is also scanned with Grype.
 #
@@ -9,7 +9,7 @@
 # touches nothing they are built from (.github/scripts/image-changes.sh).
 #
 # The CLI verifies the signature identity of this workflow on main:
-#   https://github.com/pmkDev/agent-microbox/.github/workflows/images.yml@refs/heads/main
+#   https://github.com/pmkDev/agent-microbox-toolchain-trial/.github/workflows/images.yml@refs/heads/main
 # issued by https://token.actions.githubusercontent.com (INV-02).
 name: images
 
@@ -32,7 +32,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
-  REGISTRY: ghcr.io/pmkdev
+  REGISTRY: ghcr.io/pmkdev/agent-microbox-toolchain-trial
 
 jobs:
   # Whether this run has to build the images: `false` only for a pull request into main
@@ -101,6 +101,7 @@ jobs:
       fail-fast: false
       matrix:
         bundle:
+          - java-21
           - node-22
           - python-3.13
           - rust-1.97
@@ -308,6 +309,7 @@ jobs:
       fail-fast: false
       matrix:
         bundle:
+          - java-21
           - node-22
           - python-3.13
           - rust-1.97
@@ -454,7 +456,7 @@ jobs:
       contents: read
     env:
       MSB_VERSION: "0.8.4"
-      IMAGE: ghcr.io/pmkdev/microbox-base@${{ needs.publish.outputs.base-digest }}
+      IMAGE: ghcr.io/pmkdev/agent-microbox-toolchain-trial/microbox-base@${{ needs.publish.outputs.base-digest }}
     steps:
       - name: Enable KVM for the runner user
         run: |

@@ -39,7 +39,7 @@ fn a_pinned_image_with_the_release_identity_is_booted_by_its_digest() {
     assert_eq!(calls[0].0.to_string(), pinned_claude());
     assert_eq!(
         calls[0].1.identity(),
-        "https://github.com/pmkDev/agent-microbox/.github/workflows/images.yml@refs/heads/main"
+        "https://github.com/pmkDev/agent-microbox-toolchain-trial/.github/workflows/images.yml@refs/heads/main"
     );
     assert_eq!(
         calls[0].1.issuer(),

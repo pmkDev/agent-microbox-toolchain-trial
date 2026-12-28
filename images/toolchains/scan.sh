@@ -19,6 +19,9 @@ grype_version="v0.124.0"
 grype_sha256="eac3d7bfde660dcf286c32da3e470e1dd957fe5fe31bf4b32967587b35fb28fe"
 
 image="$1" name="${2%@*}" version="${2#*@}" sbom="$3"
+case "$name@$version" in
+    java@21.0.13.1) name=openjdk version=21.0.13.1+2-LTS ;;
+esac
 
 cid="$(docker create "$image" /bin/true)"
 listed="$(docker export "$cid" | tar -t | sed -n 's|^var/lib/dpkg/status.d/\(..*\)|\1|p')"

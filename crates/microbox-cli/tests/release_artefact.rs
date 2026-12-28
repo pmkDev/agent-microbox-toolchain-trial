@@ -10,8 +10,7 @@ use std::path::{Path, PathBuf};
 
 const CLI_DOCKERFILE: &str = "images/cli/Dockerfile";
 const RELEASE_WORKFLOW: &str = ".github/workflows/release.yml";
-const RELEASE_IDENTITY: &str =
-    "https://github.com/pmkDev/agent-microbox/.github/workflows/release.yml@refs/tags/";
+const RELEASE_IDENTITY: &str = "https://github.com/pmkDev/agent-microbox-toolchain-trial/.github/workflows/release.yml@refs/tags/";
 
 fn workspace_root() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("../..")

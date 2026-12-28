@@ -195,7 +195,7 @@ See [ADR-0001](adr/0001-the-box-is-the-boundary.md) and [SECURITY_INVARIANTS.md]
 
 ## Images
 
-`microbox-base` → `microbox-claude` (PoC); `microbox-codex` and project images come after the PoC. Built, signed (keyless cosign, SBOM and provenance) and published by `.github/workflows/images.yml` to `ghcr.io/pmkdev/`. The CLI boots only digests listed in `images/image-digests.json` (compiled in) whose signature identity checks out (step 6). See [ADR-0008](adr/0008-signed-layered-images.md).
+`microbox-base` → `microbox-claude` (PoC); `microbox-codex` and project images come after the PoC. Built, signed (keyless cosign, SBOM and provenance) and published by `.github/workflows/images.yml` to `ghcr.io/pmkdev/agent-microbox-toolchain-trial/`. The CLI boots only digests listed in `images/image-digests.json` (compiled in) whose signature identity checks out (step 6). See [ADR-0008](adr/0008-signed-layered-images.md).
 
 Toolchain bundles (`images/toolchains/`: Node with TypeScript, Python, Rust) are built, scanned, signed and published by the same workflow. A run can use those pinned in `images/toolchain-digests.json`, today all three. See [ADR-0013](adr/0013-toolchain-bundles.md) and [images/README.md](../images/README.md#toolchain-bundles).
 
@@ -203,11 +203,11 @@ Box start contract: images start as root; `/usr/local/bin/microbox-entrypoint` a
 
 ### Distribution
 
-The CLI itself ships as the CLI image `ghcr.io/pmkdev/microbox-cli`: `FROM scratch` with only `/usr/local/bin/microbox` (linux x86_64, needs glibc >= 2.39 and `libgcc_s` in the consumer's image), a carrier for consumers that copy the binary into their own image, pinned by digest. `.github/workflows/release.yml` publishes it for a tag `vX.Y.Z` on a commit of `main` that matches the workspace version: the binary is compiled in a read-only job; a separate job packages those exact bytes, pushes, attaches SBOM (from `Cargo.lock`) and provenance attestations and signs keyless with cosign (GitHub OIDC, no secret); the GitHub release notes record the digest. Manual dispatch is a dry run. Consumers verify it as the CLI verifies agent images, with the identity of the release workflow on the tag:
+The CLI itself ships as the CLI image `ghcr.io/pmkdev/agent-microbox-toolchain-trial/microbox-cli`: `FROM scratch` with only `/usr/local/bin/microbox` (linux x86_64, needs glibc >= 2.39 and `libgcc_s` in the consumer's image), a carrier for consumers that copy the binary into their own image, pinned by digest. `.github/workflows/release.yml` publishes it for a tag `vX.Y.Z` on a commit of `main` that matches the workspace version: the binary is compiled in a read-only job; a separate job packages those exact bytes, pushes, attaches SBOM (from `Cargo.lock`) and provenance attestations and signs keyless with cosign (GitHub OIDC, no secret); the GitHub release notes record the digest. Manual dispatch is a dry run. Consumers verify it as the CLI verifies agent images, with the identity of the release workflow on the tag:
 
 ```sh
-cosign verify ghcr.io/pmkdev/microbox-cli@sha256:<digest> \
-  --certificate-identity https://github.com/pmkDev/agent-microbox/.github/workflows/release.yml@refs/tags/vX.Y.Z \
+cosign verify ghcr.io/pmkdev/agent-microbox-toolchain-trial/microbox-cli@sha256:<digest> \
+  --certificate-identity https://github.com/pmkDev/agent-microbox-toolchain-trial/.github/workflows/release.yml@refs/tags/vX.Y.Z \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```
 
